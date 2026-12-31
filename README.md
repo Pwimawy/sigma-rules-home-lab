@@ -6,14 +6,14 @@ A small collection of original [Sigma](https://github.com/SigmaHQ/sigma) detecti
 
 | Rule | Platform | ATT&CK | Level | Tested in lab |
 |------|----------|--------|-------|---------------|
-| [Encoded PowerShell command](rules/windows/proc_creation_win_powershell_encoded_command.yml) | Windows | T1059.001, T1027 | Medium | ☐ |
+| [Encoded PowerShell command](rules/windows/proc_creation_win_powershell_encoded_command.yml) | Windows | T1059.001, T1027 | Medium | ☑ |
 | [Certutil file download](rules/windows/proc_creation_win_certutil_download.yml) | Windows | T1105 | High | ☐ |
-| [Scheduled task to user-writable path](rules/windows/proc_creation_win_schtasks_user_path.yml) | Windows | T1053.005 | Medium | ☐ |
-| [Office app spawning shell](rules/windows/proc_creation_win_office_spawn_shell.yml) | Windows | T1204.002, T1566.001 | High | ☐ |
-| [Event logs cleared via wevtutil](rules/windows/proc_creation_win_wevtutil_clear_logs.yml) | Windows | T1070.001 | High | ☐ |
-| [Run key persistence, user path](rules/windows/registry_set_win_run_key_user_path.yml) | Windows | T1547.001 | Medium | ☐ |
-| [Shadow copies deleted via vssadmin](rules/windows/proc_creation_win_vssadmin_delete_shadows.yml) | Windows | T1490 | High | ☐ |
-| [Bash reverse shell via /dev/tcp](rules/linux/proc_creation_lnx_bash_reverse_shell.yml) | Linux | T1059.004 | High | ☐ |
+| [Scheduled task to user-writable path](rules/windows/proc_creation_win_schtasks_user_path.yml) | Windows | T1053.005 | Medium | ☑ |
+| [Office app spawning shell](rules/windows/proc_creation_win_office_spawn_shell.yml) | Windows | T1204.002, T1566.001 | High | ☑ |
+| [Event logs cleared via wevtutil](rules/windows/proc_creation_win_wevtutil_clear_logs.yml) | Windows | T1070.001 | High | ☑ |
+| [Run key persistence, user path](rules/windows/registry_set_win_run_key_user_path.yml) | Windows | T1547.001 | Medium | ☑ |
+| [Shadow copies deleted via vssadmin](rules/windows/proc_creation_win_vssadmin_delete_shadows.yml) | Windows | T1490 | High | ☑ |
+| [Bash reverse shell via /dev/tcp](rules/linux/proc_creation_lnx_bash_reverse_shell.yml) | Linux | T1059.004 | High | ☑ |
 
 ## Usage
 
