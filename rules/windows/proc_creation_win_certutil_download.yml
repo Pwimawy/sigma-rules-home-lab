@@ -1,0 +1,27 @@
+title: Certutil Used to Download a File
+id: cd360ad5-d961-4821-830f-5f654feffeeb
+status: experimental
+description: Detects certutil.exe fetching content from a URL, a living-off-the-land technique for downloading tools or payloads.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+author: YOUR_NAME
+date: 2026/12/14
+tags:
+    - attack.command-and-control
+    - attack.t1105
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith: '\certutil.exe'
+    selection_cli:
+        CommandLine|contains:
+            - 'urlcache'
+            - 'verifyctl'
+    selection_url:
+        CommandLine|contains: 'http'
+    condition: all of selection_*
+falsepositives:
+    - Rare legitimate certificate or CRL retrieval by administrators
+level: high

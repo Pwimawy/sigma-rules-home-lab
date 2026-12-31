@@ -1,0 +1,35 @@
+title: Office Application Spawning a Shell or Script Host
+id: 1655d570-5e70-4485-b937-43af6137901b
+status: experimental
+description: Detects Microsoft Office applications starting a command shell or script interpreter, typical of malicious macro or document execution.
+references:
+    - https://attack.mitre.org/techniques/T1204/002/
+author: YOUR_NAME
+date: 2026/12/14
+tags:
+    - attack.execution
+    - attack.t1204.002
+    - attack.initial-access
+    - attack.t1566.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith:
+            - '\winword.exe'
+            - '\excel.exe'
+            - '\powerpnt.exe'
+            - '\outlook.exe'
+    selection_child:
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+            - '\wscript.exe'
+            - '\cscript.exe'
+            - '\mshta.exe'
+    condition: all of selection_*
+falsepositives:
+    - Legitimate macros or add-ins that call scripts (rare, should be reviewed)
+level: high

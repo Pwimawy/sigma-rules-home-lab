@@ -1,0 +1,28 @@
+title: Bash Reverse Shell via /dev/tcp
+id: 64ed976d-850f-4ccc-80c0-6a1516d0452a
+status: experimental
+description: Detects a bash command line that redirects an interactive shell over /dev/tcp or /dev/udp, a classic reverse shell one-liner.
+references:
+    - https://attack.mitre.org/techniques/T1059/004/
+author: YOUR_NAME
+date: 2026/12/14
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_dev:
+        CommandLine|contains:
+            - '/dev/tcp/'
+            - '/dev/udp/'
+    selection_redirect:
+        CommandLine|contains:
+            - '>&'
+            - '0>&1'
+            - 'bash -i'
+    condition: all of selection_*
+falsepositives:
+    - Administrators testing network connectivity with /dev/tcp (usually without a shell redirect)
+level: high
